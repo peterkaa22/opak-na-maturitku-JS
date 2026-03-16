@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soukrome poznamky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <main class="page">
+      <header class="topbar">
+        <h1>Soukrome poznamky</h1>
+        <button id="logoutBtn" class="button ghost hidden" type="button">Odhlasit se</button>
+      </header>
+
+      <section id="authCard" class="card auth-card">
+        <h2>Vstup do aplikace</h2>
+        <p>Prihlas se nebo vytvor novy ucet.</p>
+
+        <form id="authForm" class="stack">
+          <label>
+            Uzivatelske jmeno
+            <input id="usernameInput" name="username" type="text" minlength="3" required />
+          </label>
+
+          <label>
+            Heslo
+            <input id="passwordInput" name="password" type="password" minlength="6" required />
+          </label>
+
+          <div class="row">
+            <button class="button" type="submit" data-action="login">Prihlasit</button>
+            <button class="button secondary" type="submit" data-action="register">Registrovat</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="appCard" class="hidden">
+        <div class="card greeting-card">
+          <h2 id="welcomeText"></h2>
+          <p>Tvoje poznamky jsou serazene od nejnovejsich.</p>
+        </div>
+
+        <div class="card">
+          <h3>Nova poznamka</h3>
+          <form id="noteForm" class="stack">
+            <label>
+              Nadpis
+              <input id="noteTitle" name="title" type="text" maxlength="120" required />
+            </label>
+
+            <label>
+              Text poznamky
+              <textarea id="noteContent" name="content" rows="4" required></textarea>
+            </label>
+
+            <button class="button" type="submit">Ulozit poznamku</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="row row-spaced">
+            <h3>Seznam poznamek</h3>
+            <label class="inline-toggle">
+              <input id="onlyImportantToggle" type="checkbox" />
+              Jen dulezite
+            </label>
+          </div>
+
+          <ul id="notesList" class="notes-list"></ul>
+        </div>
+
+        <div class="card danger-card">
+          <h3>Zrusit ucet</h3>
+          <p>Po potvrzeni se smazou vsechny tve poznamky i ucet.</p>
+          <form id="deleteAccountForm" class="stack">
+            <label>
+              Potvrd heslo
+              <input id="deletePassword" type="password" required />
+            </label>
+            <button class="button danger" type="submit">Trvale zrusit ucet</button>
+          </form>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
